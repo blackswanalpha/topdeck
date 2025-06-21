@@ -1,0 +1,37 @@
+#!/usr/bin/make -f
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+export PYBUILD_NAME=topdeck
+export PYBUILD_DISABLE=test
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf build/
+	rm -rf src/*.egg-info/
+	find . -name "*.pyc" -delete
+	find . -name "__pycache__" -type d -exec rm -rf {} +
+
+override_dh_auto_test:
+	# Run tests during build
+	cd $(CURDIR) && python3 -m pytest tests/ -v --tb=short
+
+override_dh_install:
+	dh_install
+	# Install desktop file
+	install -D -m 644 packaging/topdeck.desktop debian/topdeck/usr/share/applications/topdeck.desktop
+	# Install icon (placeholder - would need actual icon file)
+	# install -D -m 644 packaging/topdeck.png debian/topdeck/usr/share/pixmaps/topdeck.png
+	# Install man page
+	install -D -m 644 packaging/topdeck.1 debian/topdeck/usr/share/man/man1/topdeck.1
+	gzip -9 debian/topdeck/usr/share/man/man1/topdeck.1
+
+override_dh_installsystemd:
+	# Skip systemd service installation for now
+	
+override_dh_python3:
+	dh_python3 --shebang=/usr/bin/python3

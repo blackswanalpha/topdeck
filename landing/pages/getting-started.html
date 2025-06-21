@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Getting started with TopDeck - Quick start guide and basic usage instructions">
+    <title>Getting Started - TopDeck</title>
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .docs-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.7;
+        }
+        
+        .docs-nav {
+            background: #f8f9fa;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.875rem;
+        }
+        
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .docs-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .docs-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .docs-description {
+            font-size: 1.125rem;
+            color: #666;
+        }
+        
+        .step-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .warning-box .warning-icon {
+            color: #856404;
+            margin-right: 0.5rem;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 6px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .info-box .info-icon {
+            color: #0c5460;
+            margin-right: 0.5rem;
+        }
+        
+        .next-steps {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .next-steps h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .next-steps li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .next-steps li:last-child {
+            border-bottom: none;
+        }
+        
+        .next-steps a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .next-steps a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="../images/topdeck-logo.png" alt="TopDeck Logo" class="logo-img">
+                <span class="logo-text">TopDeck</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#features" class="nav-link">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#installation" class="nav-link">Installation</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#downloads" class="nav-link">Downloads</a>
+                </li>
+                <li class="nav-item">
+                    <a href="../index.html#documentation" class="nav-link">Docs</a>
+                </li>
+                <li class="nav-item">
+                    <a href="https://github.com/blackswanalpha/topdeck" class="nav-link github-link" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="docs-nav">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="../index.html#documentation">Documentation</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Getting Started</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="docs-content">
+        <div class="docs-header">
+            <h1 class="docs-title">Getting Started with TopDeck</h1>
+            <p class="docs-description">
+                Quick start guide to get TopDeck running on your Linux system in minutes
+            </p>
+        </div>
+
+        <!-- Step 1: System Requirements -->
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h2 class="step-title">Check System Requirements</h2>
+            <p>Before installing TopDeck, ensure your system meets the minimum requirements:</p>
+            
+            <h4>Minimum Requirements:</h4>
+            <ul>
+                <li><strong>Operating System:</strong> Linux (Ubuntu 20.04+, Fedora 35+, openSUSE Leap 15.4+, or equivalent)</li>
+                <li><strong>Python:</strong> 3.8 or higher</li>
+                <li><strong>Memory:</strong> 512 MB RAM</li>
+                <li><strong>Storage:</strong> 100 MB available space</li>
+                <li><strong>Display:</strong> 1024x768 resolution</li>
+            </ul>
+
+            <h4>Recommended:</h4>
+            <ul>
+                <li><strong>Python:</strong> 3.10 or higher</li>
+                <li><strong>Memory:</strong> 1 GB RAM</li>
+                <li><strong>Storage:</strong> 500 MB available space</li>
+                <li><strong>Display:</strong> 1920x1080 resolution</li>
+            </ul>
+
+            <div class="info-box">
+                <i class="fas fa-info-circle info-icon"></i>
+                <strong>Note:</strong> For hardware sensor monitoring, install the <code>lm-sensors</code> package using your distribution's package manager.
+            </div>
+        </div>
+
+        <!-- Step 2: Installation -->
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h2 class="step-title">Install TopDeck</h2>
+            <p>Choose your preferred installation method:</p>
+
+            <h4>Option 1: Automated Installation Script (Recommended)</h4>
+            <p>The easiest way to install TopDeck with all dependencies:</p>
+            <div class="code-snippet">curl -sSL https://raw.githubusercontent.com/blackswanalpha/topdeck/main/install.sh | bash</div>
+
+            <h4>Option 2: Python Package Manager</h4>
+            <p>If you have Python and pip already set up:</p>
+            <div class="code-snippet">pip install topdeck</div>
+
+            <h4>Option 3: From Source</h4>
+            <p>For developers or latest features:</p>
+            <div class="code-snippet">git clone https://github.com/blackswanalpha/topdeck.git
+cd topdeck
+pip install -r requirements.txt
+pip install .</div>
+
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle warning-icon"></i>
+                <strong>Important:</strong> The installation script requires sudo privileges to install system dependencies. Review the script before running if you have security concerns.
+            </div>
+        </div>
+
+        <!-- Step 3: First Launch -->
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h2 class="step-title">Launch TopDeck</h2>
+            <p>After installation, you can start TopDeck in several ways:</p>
+
+            <h4>From Terminal:</h4>
+            <div class="code-snippet">topdeck</div>
+
+            <h4>From Application Menu:</h4>
+            <p>Look for "TopDeck" in your desktop environment's application menu under "System" or "Utilities".</p>
+
+            <h4>With Debug Information:</h4>
+            <div class="code-snippet">topdeck --debug</div>
+
+            <div class="info-box">
+                <i class="fas fa-info-circle info-icon"></i>
+                <strong>First Launch:</strong> TopDeck will display a splash screen while initializing. This may take a few seconds on the first run as it sets up configuration files and databases.
+            </div>
+        </div>
+
+        <!-- Step 4: Basic Usage -->
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <h2 class="step-title">Basic Usage</h2>
+            <p>Once TopDeck is running, you'll see the main interface with several sections:</p>
+
+            <h4>Main Dashboard:</h4>
+            <ul>
+                <li><strong>System Overview:</strong> CPU, memory, and disk usage at a glance</li>
+                <li><strong>Quick Stats:</strong> Real-time system metrics</li>
+                <li><strong>Recent Activity:</strong> Latest system events and alerts</li>
+            </ul>
+
+            <h4>Navigation Sidebar:</h4>
+            <ul>
+                <li><strong>Disk Usage:</strong> Monitor disk partitions and usage trends</li>
+                <li><strong>Processes:</strong> View and manage running processes</li>
+                <li><strong>Network:</strong> Monitor network interfaces and bandwidth</li>
+                <li><strong>Sensors:</strong> Hardware temperature and fan monitoring</li>
+                <li><strong>Power:</strong> Battery status and power management</li>
+                <li><strong>Notes:</strong> Create and manage notes and to-dos</li>
+                <li><strong>File Explorer:</strong> Browse files with preview</li>
+                <li><strong>Settings:</strong> Configure TopDeck preferences</li>
+            </ul>
+
+            <h4>Key Features to Try:</h4>
+            <ul>
+                <li>Click on any disk partition to see detailed usage information</li>
+                <li>Use the process manager to sort and filter running applications</li>
+                <li>Create your first note in the Notes section</li>
+                <li>Explore the Settings to customize the interface</li>
+            </ul>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <h3><i class="fas fa-arrow-right"></i> What's Next?</h3>
+            <ul>
+                <li><a href="user-manual.html">Read the complete User Manual</a> for detailed feature documentation</li>
+                <li><a href="api-reference.html">Explore the API Reference</a> for automation and scripting</li>
+                <li><a href="plugin-development.html">Learn about Plugin Development</a> to extend TopDeck's functionality</li>
+                <li><a href="https://github.com/blackswanalpha/topdeck/issues" target="_blank">Report issues or request features</a> on GitHub</li>
+                <li><a href="https://github.com/blackswanalpha/topdeck/discussions" target="_blank">Join the community discussions</a> for tips and support</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="../images/topdeck-logo.png" alt="TopDeck Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">TopDeck</span>
+                    </div>
+                    <p class="footer-description">
+                        Comprehensive Linux Desktop System Monitor
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Documentation</h3>
+                    <ul class="footer-links">
+                        <li><a href="getting-started.html">Getting Started</a></li>
+                        <li><a href="user-manual.html">User Manual</a></li>
+                        <li><a href="api-reference.html">API Reference</a></li>
+                        <li><a href="plugin-development.html">Plugin Development</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/blackswanalpha/topdeck" target="_blank">GitHub Repository</a></li>
+                        <li><a href="https://github.com/blackswanalpha/topdeck/issues" target="_blank">Bug Reports</a></li>
+                        <li><a href="https://github.com/blackswanalpha/topdeck/discussions" target="_blank">Discussions</a></li>
+                        <li><a href="https://github.com/blackswanalpha/topdeck/blob/main/LICENSE" target="_blank">License</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2024 TopDeck. Released under the MIT License.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+topdeck (1.0.0-1) unstable; urgency=medium
+
+  * Initial release of TopDeck System Monitor
+  * Real-time system monitoring with PyQt6 interface
+  * CPU, memory, disk, and network monitoring
+  * Process management capabilities
+  * Hardware sensor monitoring support
+  * Power and battery management
+  * Notes system with database backend
+  * Plugin architecture for extensibility
+  * Comprehensive error handling and recovery
+  * Full test suite with pytest
+  * Support for multiple Linux distributions
+
+ -- TopDeck Development Team <dev@topdeck.local>  Mon, 01 Jan 2024 12:00:00 +0000
+
+topdeck (0.9.0-1) experimental; urgency=low
+
+  * Beta release for testing
+  * Core monitoring functionality implemented
+  * Basic UI components working
+  * Service architecture established
+
+ -- TopDeck Development Team <dev@topdeck.local>  Mon, 15 Dec 2023 12:00:00 +0000

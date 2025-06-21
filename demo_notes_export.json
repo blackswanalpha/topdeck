@@ -1,0 +1,454 @@
+{
+  "export_info": {
+    "application": "TopDeck",
+    "version": "1.0.0",
+    "total_notes": 13,
+    "total_categories": 11
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "General",
+      "description": "General notes",
+      "color": "#0057D8",
+      "note_count": 0,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 2,
+      "name": "Tasks",
+      "description": "Task and todo items",
+      "color": "#28a745",
+      "note_count": 0,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 3,
+      "name": "Ideas",
+      "description": "Ideas and brainstorming",
+      "color": "#ffc107",
+      "note_count": 0,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 4,
+      "name": "System",
+      "description": "System monitoring notes",
+      "color": "#dc3545",
+      "note_count": 0,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 5,
+      "name": "Test Category",
+      "description": "A test category",
+      "color": "#0057D8",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:03:35"
+    },
+    {
+      "id": 6,
+      "name": "Service Test Category",
+      "description": "Created by service test",
+      "color": "#28a745",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:03:35"
+    },
+    {
+      "id": 7,
+      "name": "Test Category 649424",
+      "description": "A test category",
+      "color": "#0057D8",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:07:29"
+    },
+    {
+      "id": 8,
+      "name": "Service Test Category 649740",
+      "description": "Created by service test",
+      "color": "#28a745",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:07:29"
+    },
+    {
+      "id": 9,
+      "name": "Work",
+      "description": "Work-related notes",
+      "color": "#0057D8",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:08:21"
+    },
+    {
+      "id": 10,
+      "name": "Personal",
+      "description": "Personal notes and reminders",
+      "color": "#28a745",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:08:21"
+    },
+    {
+      "id": 11,
+      "name": "Learning",
+      "description": "Study notes and learning materials",
+      "color": "#6f42c1",
+      "note_count": 1,
+      "created_at": "2025-06-15T06:08:21"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "title": "Test Note",
+      "content": "This is a test note content",
+      "category_id": 5,
+      "category_name": "Test Category",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 1,
+      "priority_text": "Low",
+      "priority_color": "#28a745",
+      "tags": [
+        "test",
+        "demo"
+      ],
+      "created_at": "2025-06-15T06:03:35",
+      "updated_at": null
+    },
+    {
+      "id": 2,
+      "title": "Service Test Note",
+      "content": "This note was created via the service",
+      "category_id": 6,
+      "category_name": "Service Test Category",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "service",
+        "test"
+      ],
+      "created_at": "2025-06-15T06:03:35",
+      "updated_at": null
+    },
+    {
+      "id": 3,
+      "title": "Service Test Note",
+      "content": "This note was created via the service",
+      "category_id": null,
+      "category_name": null,
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "service",
+        "test"
+      ],
+      "created_at": "2025-06-15T06:06:52",
+      "updated_at": null
+    },
+    {
+      "id": 4,
+      "title": "Test Note",
+      "content": "This is a test note content",
+      "category_id": 7,
+      "category_name": "Test Category 649424",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 1,
+      "priority_text": "Low",
+      "priority_color": "#28a745",
+      "tags": [
+        "test",
+        "demo"
+      ],
+      "created_at": "2025-06-15T06:07:29",
+      "updated_at": null
+    },
+    {
+      "id": 5,
+      "title": "Service Test Note",
+      "content": "This note was created via the service",
+      "category_id": 8,
+      "category_name": "Service Test Category 649740",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "service",
+        "test"
+      ],
+      "created_at": "2025-06-15T06:07:29",
+      "updated_at": null
+    },
+    {
+      "id": 6,
+      "title": "Project Planning Meeting",
+      "content": "<h2>Project Planning Meeting - Q4 2024</h2>\n<p><strong>Date:</strong> Today<br>\n<strong>Attendees:</strong> Team leads, Product Manager</p>\n\n<h3>Key Points:</h3>\n<ul>\n<li><em>Timeline:</em> 3 months for MVP</li>\n<li><em>Budget:</em> $50k allocated</li>\n<li><em>Resources:</em> 5 developers, 2 designers</li>\n</ul>\n\n<h3>Action Items:</h3>\n<ol>\n<li><span style=\"color: red;\">High Priority:</span> Finalize requirements by Friday</li>\n<li>Set up development environment</li>\n<li>Create initial wireframes</li>\n</ol>",
+      "category_id": 9,
+      "category_name": "Work",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 3,
+      "priority_text": "High",
+      "priority_color": "#dc3545",
+      "tags": [
+        "meeting",
+        "planning",
+        "q4"
+      ],
+      "created_at": "2025-06-15T06:08:21",
+      "updated_at": null
+    },
+    {
+      "id": 7,
+      "title": "Weekend Trip Ideas",
+      "content": "<h2>Weekend Getaway Options</h2>\n\n<h3>Mountain Retreat</h3>\n<p><strong>Location:</strong> Blue Ridge Mountains<br>\n<strong>Activities:</strong> Hiking, camping, stargazing<br>\n<strong>Cost:</strong> ~$200</p>\n\n<h3>Beach Weekend</h3>\n<p><strong>Location:</strong> Outer Banks<br>\n<strong>Activities:</strong> Swimming, surfing, seafood<br>\n<strong>Cost:</strong> ~$300</p>\n\n<p><em>Note:</em> Check weather forecast before booking!</p>",
+      "category_id": 10,
+      "category_name": "Personal",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 1,
+      "priority_text": "Low",
+      "priority_color": "#28a745",
+      "tags": [
+        "travel",
+        "weekend",
+        "vacation"
+      ],
+      "created_at": "2025-06-15T06:08:21",
+      "updated_at": null
+    },
+    {
+      "id": 8,
+      "title": "App Feature Ideas",
+      "content": "<h2>New Feature Brainstorm</h2>\n\n<h3>🚀 High Impact Features</h3>\n<ul>\n<li><strong>Dark Mode:</strong> User-requested, easy to implement</li>\n<li><strong>Export Options:</strong> PDF, Word, Markdown formats</li>\n<li><strong>Collaboration:</strong> Share notes with team members</li>\n</ul>\n\n<h3>💡 Creative Ideas</h3>\n<ul>\n<li><em>Voice Notes:</em> Record and transcribe audio</li>\n<li><em>Smart Tags:</em> AI-powered auto-tagging</li>\n<li><em>Templates:</em> Pre-built note structures</li>\n</ul>\n\n<p><span style=\"background-color: yellow;\">Follow up:</span> Survey users for priority ranking</p>",
+      "category_id": null,
+      "category_name": null,
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "features",
+        "brainstorm",
+        "development"
+      ],
+      "created_at": "2025-06-15T06:08:21",
+      "updated_at": null
+    },
+    {
+      "id": 9,
+      "title": "Python Advanced Concepts",
+      "content": "<h2>Advanced Python Programming</h2>\n\n<h3>Decorators</h3>\n<pre><code>def timer(func):\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        print(f\"Execution time: {time.time() - start:.2f}s\")\n        return result\n    return wrapper</code></pre>\n\n<h3>Context Managers</h3>\n<p>Use <code>with</code> statements for resource management:</p>\n<pre><code>with open('file.txt', 'r') as f:\n    content = f.read()\n# File automatically closed</code></pre>\n\n<h3>List Comprehensions</h3>\n<p><strong>Basic:</strong> <code>[x**2 for x in range(10)]</code><br>\n<strong>With condition:</strong> <code>[x for x in range(10) if x % 2 == 0]</code></p>",
+      "category_id": 11,
+      "category_name": "Learning",
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "python",
+        "programming",
+        "advanced"
+      ],
+      "created_at": "2025-06-15T06:08:21",
+      "updated_at": null
+    },
+    {
+      "id": 10,
+      "title": "Project Planning Meeting",
+      "content": "<h2>Project Planning Meeting - Q4 2024</h2>\n<p><strong>Date:</strong> Today<br>\n<strong>Attendees:</strong> Team leads, Product Manager</p>\n\n<h3>Key Points:</h3>\n<ul>\n<li><em>Timeline:</em> 3 months for MVP</li>\n<li><em>Budget:</em> $50k allocated</li>\n<li><em>Resources:</em> 5 developers, 2 designers</li>\n</ul>\n\n<h3>Action Items:</h3>\n<ol>\n<li><span style=\"color: red;\">High Priority:</span> Finalize requirements by Friday</li>\n<li>Set up development environment</li>\n<li>Create initial wireframes</li>\n</ol>",
+      "category_id": null,
+      "category_name": null,
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 3,
+      "priority_text": "High",
+      "priority_color": "#dc3545",
+      "tags": [
+        "meeting",
+        "planning",
+        "q4"
+      ],
+      "created_at": "2025-06-15T06:08:48",
+      "updated_at": null
+    },
+    {
+      "id": 11,
+      "title": "Weekend Trip Ideas",
+      "content": "<h2>Weekend Getaway Options</h2>\n\n<h3>Mountain Retreat</h3>\n<p><strong>Location:</strong> Blue Ridge Mountains<br>\n<strong>Activities:</strong> Hiking, camping, stargazing<br>\n<strong>Cost:</strong> ~$200</p>\n\n<h3>Beach Weekend</h3>\n<p><strong>Location:</strong> Outer Banks<br>\n<strong>Activities:</strong> Swimming, surfing, seafood<br>\n<strong>Cost:</strong> ~$300</p>\n\n<p><em>Note:</em> Check weather forecast before booking!</p>",
+      "category_id": null,
+      "category_name": null,
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 1,
+      "priority_text": "Low",
+      "priority_color": "#28a745",
+      "tags": [
+        "travel",
+        "weekend",
+        "vacation"
+      ],
+      "created_at": "2025-06-15T06:08:48",
+      "updated_at": null
+    },
+    {
+      "id": 12,
+      "title": "App Feature Ideas",
+      "content": "<h2>New Feature Brainstorm</h2>\n\n<h3>🚀 High Impact Features</h3>\n<ul>\n<li><strong>Dark Mode:</strong> User-requested, easy to implement</li>\n<li><strong>Export Options:</strong> PDF, Word, Markdown formats</li>\n<li><strong>Collaboration:</strong> Share notes with team members</li>\n</ul>\n\n<h3>💡 Creative Ideas</h3>\n<ul>\n<li><em>Voice Notes:</em> Record and transcribe audio</li>\n<li><em>Smart Tags:</em> AI-powered auto-tagging</li>\n<li><em>Templates:</em> Pre-built note structures</li>\n</ul>\n\n<p><span style=\"background-color: yellow;\">Follow up:</span> Survey users for priority ranking</p>",
+      "category_id": null,
+      "category_name": null,
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "features",
+        "brainstorm",
+        "development"
+      ],
+      "created_at": "2025-06-15T06:08:48",
+      "updated_at": null
+    },
+    {
+      "id": 13,
+      "title": "Python Advanced Concepts",
+      "content": "<h2>Advanced Python Programming</h2>\n\n<h3>Decorators</h3>\n<pre><code>def timer(func):\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        print(f\"Execution time: {time.time() - start:.2f}s\")\n        return result\n    return wrapper</code></pre>\n\n<h3>Context Managers</h3>\n<p>Use <code>with</code> statements for resource management:</p>\n<pre><code>with open('file.txt', 'r') as f:\n    content = f.read()\n# File automatically closed</code></pre>\n\n<h3>List Comprehensions</h3>\n<p><strong>Basic:</strong> <code>[x**2 for x in range(10)]</code><br>\n<strong>With condition:</strong> <code>[x for x in range(10) if x % 2 == 0]</code></p>",
+      "category_id": null,
+      "category_name": null,
+      "is_pinned": false,
+      "is_archived": false,
+      "priority": 2,
+      "priority_text": "Medium",
+      "priority_color": "#ffc107",
+      "tags": [
+        "python",
+        "programming",
+        "advanced"
+      ],
+      "created_at": "2025-06-15T06:08:49",
+      "updated_at": null
+    }
+  ],
+  "templates": [
+    {
+      "id": 1,
+      "name": "Daily Note",
+      "description": null,
+      "title_template": "Daily Note - {date}",
+      "content_template": "# Daily Note - {date}\n\n## Tasks\n- \n\n## Notes\n\n\n## Thoughts\n\n",
+      "default_category_id": null,
+      "default_tags": [],
+      "is_system": true,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 2,
+      "name": "Meeting Notes",
+      "description": null,
+      "title_template": "Meeting - {title}",
+      "content_template": "# Meeting Notes\n\n**Date:** {datetime}\n**Attendees:** \n\n## Agenda\n\n## Discussion\n\n## Action Items\n- \n\n## Next Steps\n\n",
+      "default_category_id": null,
+      "default_tags": [],
+      "is_system": true,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 3,
+      "name": "Task",
+      "description": null,
+      "title_template": "Task: {title}",
+      "content_template": "# Task: {title}\n\n**Priority:** \n**Due Date:** \n**Status:** Not Started\n\n## Description\n\n\n## Steps\n1. \n\n## Notes\n\n",
+      "default_category_id": null,
+      "default_tags": [],
+      "is_system": true,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 4,
+      "name": "System Issue",
+      "description": null,
+      "title_template": "System Issue - {title}",
+      "content_template": "# System Issue\n\n**Date:** {datetime}\n**Severity:** \n**Status:** Open\n\n## Problem Description\n\n\n## Steps to Reproduce\n1. \n\n## Solution\n\n\n## Follow-up\n\n",
+      "default_category_id": null,
+      "default_tags": [],
+      "is_system": true,
+      "created_at": "2025-06-15T05:32:02"
+    },
+    {
+      "id": 5,
+      "name": "Test Template",
+      "description": null,
+      "title_template": "Daily Note - {date}",
+      "content_template": "Date: {datetime}\n\nTasks:\n- \n\nNotes:\n",
+      "default_category_id": 5,
+      "default_tags": [],
+      "is_system": false,
+      "created_at": "2025-06-15T06:03:35"
+    },
+    {
+      "id": 6,
+      "name": "Test Template",
+      "description": null,
+      "title_template": "Daily Note - {date}",
+      "content_template": "Date: {datetime}\n\nTasks:\n- \n\nNotes:\n",
+      "default_category_id": 7,
+      "default_tags": [],
+      "is_system": false,
+      "created_at": "2025-06-15T06:07:29"
+    },
+    {
+      "id": 7,
+      "name": "Daily Standup",
+      "description": "",
+      "title_template": "Daily Standup - {date}",
+      "content_template": "<h2>Daily Standup - {date}</h2>\n\n<h3>Yesterday's Accomplishments</h3>\n<ul>\n<li></li>\n</ul>\n\n<h3>Today's Goals</h3>\n<ul>\n<li></li>\n</ul>\n\n<h3>Blockers/Issues</h3>\n<ul>\n<li>None</li>\n</ul>",
+      "default_category_id": 9,
+      "default_tags": [],
+      "is_system": false,
+      "created_at": "2025-06-15T06:08:21"
+    },
+    {
+      "id": 8,
+      "name": "Meeting Notes",
+      "description": "",
+      "title_template": "Meeting: [Topic] - {date}",
+      "content_template": "<h2>Meeting Notes</h2>\n\n<p><strong>Date:</strong> {datetime}<br>\n<strong>Attendees:</strong> <br>\n<strong>Duration:</strong> </p>\n\n<h3>Agenda</h3>\n<ol>\n<li></li>\n</ol>\n\n<h3>Discussion Points</h3>\n<ul>\n<li></li>\n</ul>\n\n<h3>Action Items</h3>\n<ol>\n<li><strong>Owner:</strong> Task description</li>\n</ol>\n\n<h3>Next Steps</h3>\n<p></p>",
+      "default_category_id": 9,
+      "default_tags": [],
+      "is_system": false,
+      "created_at": "2025-06-15T06:08:22"
+    },
+    {
+      "id": 9,
+      "name": "Daily Standup",
+      "description": "",
+      "title_template": "Daily Standup - {date}",
+      "content_template": "<h2>Daily Standup - {date}</h2>\n\n<h3>Yesterday's Accomplishments</h3>\n<ul>\n<li></li>\n</ul>\n\n<h3>Today's Goals</h3>\n<ul>\n<li></li>\n</ul>\n\n<h3>Blockers/Issues</h3>\n<ul>\n<li>None</li>\n</ul>",
+      "default_category_id": null,
+      "default_tags": [],
+      "is_system": false,
+      "created_at": "2025-06-15T06:08:49"
+    },
+    {
+      "id": 10,
+      "name": "Meeting Notes",
+      "description": "",
+      "title_template": "Meeting: [Topic] - {date}",
+      "content_template": "<h2>Meeting Notes</h2>\n\n<p><strong>Date:</strong> {datetime}<br>\n<strong>Attendees:</strong> <br>\n<strong>Duration:</strong> </p>\n\n<h3>Agenda</h3>\n<ol>\n<li></li>\n</ol>\n\n<h3>Discussion Points</h3>\n<ul>\n<li></li>\n</ul>\n\n<h3>Action Items</h3>\n<ol>\n<li><strong>Owner:</strong> Task description</li>\n</ol>\n\n<h3>Next Steps</h3>\n<p></p>",
+      "default_category_id": null,
+      "default_tags": [],
+      "is_system": false,
+      "created_at": "2025-06-15T06:08:49"
+    }
+  ]
+}

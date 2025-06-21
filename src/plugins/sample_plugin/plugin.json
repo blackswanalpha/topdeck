@@ -1,0 +1,45 @@
+{
+  "id": "sample_plugin",
+  "name": "Sample Plugin",
+  "version": "1.0.0",
+  "description": "A sample plugin demonstrating the TopDeck plugin framework capabilities",
+  "author": "TopDeck Team",
+  "plugin_type": "view",
+  "entry_point": "sample_plugin.py",
+  "dependencies": [],
+  "min_topdeck_version": "1.0.0",
+  "max_topdeck_version": "",
+  "enabled": true,
+  "auto_load": false,
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "refresh_interval": {
+        "type": "integer",
+        "default": 5000,
+        "description": "Refresh interval in milliseconds"
+      },
+      "show_details": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show detailed information"
+      },
+      "custom_message": {
+        "type": "string",
+        "default": "Hello from Sample Plugin!",
+        "description": "Custom message to display"
+      }
+    }
+  },
+  "permissions": [
+    "read_system_info",
+    "display_ui"
+  ],
+  "tags": [
+    "sample",
+    "demo",
+    "view"
+  ],
+  "homepage": "https://github.com/topdeck/sample-plugin",
+  "license": "MIT"
+}

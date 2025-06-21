@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://blackswanalpha.github.io/topdeck/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Disallow common non-content paths
+Disallow: /css/
+Disallow: /js/
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /build/
+Disallow: /dist/

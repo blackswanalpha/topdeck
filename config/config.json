@@ -1,0 +1,66 @@
+{
+  "app": {
+    "name": "TopDeck",
+    "version": "1.0.0",
+    "theme": "default",
+    "window": {
+      "width": 1314,
+      "height": 708,
+      "min_width": 800,
+      "min_height": 600
+    },
+    "splash": {
+      "enabled": true,
+      "min_display_time": 2000,
+      "show_progress": true,
+      "fade_duration": 500
+    }
+  },
+  "monitoring": {
+    "refresh_intervals": {
+      "disk": 5000,
+      "processes": 2000,
+      "network": 1000,
+      "sensors": 3000,
+      "power": 10000
+    },
+    "alert_thresholds": {
+      "cpu_percent": 80,
+      "memory_percent": 85,
+      "disk_percent": 90,
+      "temperature": 70
+    }
+  },
+  "ui": {
+    "sidebar_width": 200,
+    "sidebar_collapsed_width": 60,
+    "auto_refresh": true,
+    "show_notifications": true
+  },
+  "database": {
+    "path": "~/.local/share/topdeck/notes.db"
+  },
+  "plugins": {
+    "enabled": true,
+    "paths": [
+      "~/.local/share/topdeck/plugins"
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "~/.cache/topdeck/logs/app.log",
+    "max_size": "10MB",
+    "backup_count": 5
+  },
+  "demo": {
+    "name": "TopDeck Foundation Demo",
+    "version": "1.0.0",
+    "features": {
+      "logging": true,
+      "services": true
+    },
+    "settings": {
+      "update_interval": 2.0
+    }
+  }
+}

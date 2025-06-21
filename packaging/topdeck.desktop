@@ -1,0 +1,36 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TopDeck
+GenericName=System Monitor
+Comment=Comprehensive Linux Desktop System Monitor
+Comment[es]=Monitor integral del sistema para escritorio Linux
+Comment[fr]=Moniteur système complet pour bureau Linux
+Comment[de]=Umfassender Linux-Desktop-Systemmonitor
+Comment[it]=Monitor di sistema completo per desktop Linux
+Comment[pt]=Monitor de sistema abrangente para desktop Linux
+Comment[ru]=Комплексный системный монитор для рабочего стола Linux
+Comment[zh]=Linux桌面综合系统监视器
+Comment[ja]=Linux デスクトップ総合システムモニター
+Icon=topdeck
+Exec=topdeck-gui
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=system;monitor;performance;cpu;memory;disk;network;process;sensor;power;battery;
+StartupNotify=true
+StartupWMClass=TopDeck
+MimeType=application/x-topdeck-config;
+Actions=CLI;
+
+[Desktop Action CLI]
+Name=Command Line Interface
+Name[es]=Interfaz de línea de comandos
+Name[fr]=Interface en ligne de commande
+Name[de]=Befehlszeilenschnittstelle
+Name[it]=Interfaccia a riga di comando
+Name[pt]=Interface de linha de comando
+Name[ru]=Интерфейс командной строки
+Name[zh]=命令行界面
+Name[ja]=コマンドラインインターフェース
+Exec=topdeck-cli
+Icon=utilities-terminal

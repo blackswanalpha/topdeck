@@ -1,0 +1,160 @@
+.TH TOPDECK 1 "January 2024" "TopDeck 1.0.0" "User Commands"
+.SH NAME
+topdeck \- comprehensive Linux desktop system monitor
+.SH SYNOPSIS
+.B topdeck
+[\fIOPTION\fR]...
+.br
+.B topdeck-gui
+[\fIOPTION\fR]...
+.br
+.B topdeck-cli
+[\fIOPTION\fR]...
+.SH DESCRIPTION
+TopDeck is a modern, feature-rich system monitoring application for Linux desktop environments. It provides real-time monitoring of system resources including CPU usage, memory consumption, disk usage, network activity, hardware sensors, and power management.
+.PP
+The application offers both a graphical user interface (GUI) and a command-line interface (CLI) for different use cases.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Show help message and exit.
+.TP
+.BR \-v ", " \-\-version
+Show version information and exit.
+.TP
+.BR \-c ", " \-\-config " " \fIFILE\fR
+Use alternative configuration file.
+.TP
+.BR \-\-debug
+Enable debug logging.
+.TP
+.BR \-\-no\-gui
+Run in command-line mode only (for topdeck command).
+.TP
+.BR \-\-refresh\-interval " " \fISECONDS\fR
+Set refresh interval for monitoring data (default: 2 seconds).
+.TP
+.BR \-\-export " " \fIFORMAT\fR
+Export system information in specified format (json, csv, xml).
+.TP
+.BR \-\-output " " \fIFILE\fR
+Output file for exported data (default: stdout).
+.SH GUI MODE
+When run in GUI mode, TopDeck provides a comprehensive graphical interface with the following features:
+.PP
+.B System Overview
+.RS
+Real-time dashboard showing key system metrics including CPU usage, memory consumption, disk usage, and network activity.
+.RE
+.PP
+.B Process Management
+.RS
+Detailed process listing with ability to sort, filter, and manage processes. Supports killing and suspending processes.
+.RE
+.PP
+.B Disk Monitoring
+.RS
+Disk usage monitoring for all mounted filesystems with usage charts and I/O statistics.
+.RE
+.PP
+.B Network Monitoring
+.RS
+Network interface monitoring with real-time bandwidth graphs and connection statistics.
+.RE
+.PP
+.B Hardware Sensors
+.RS
+Temperature, fan speed, and voltage monitoring for supported hardware (requires lm-sensors).
+.RE
+.PP
+.B Power Management
+.RS
+Battery status, power profile management, and power consumption monitoring.
+.RE
+.PP
+.B Notes System
+.RS
+Built-in notes system with categories, tags, and templates for system administration notes.
+.RE
+.SH CLI MODE
+The command-line interface provides quick access to system information:
+.PP
+.B topdeck-cli
+.RS
+Display current system status in terminal format.
+.RE
+.PP
+.B topdeck-cli --export json
+.RS
+Export system information as JSON.
+.RE
+.SH CONFIGURATION
+TopDeck stores its configuration in JSON format. The default configuration file locations are:
+.PP
+.I ~/.config/topdeck/config.json
+.br
+.I /etc/topdeck/config.json
+.PP
+Configuration options include:
+.TP
+.B refresh_intervals
+Refresh intervals for different monitoring services (in milliseconds).
+.TP
+.B ui.theme
+UI theme settings and color schemes.
+.TP
+.B services.enabled
+Which monitoring services to enable.
+.TP
+.B database.path
+Path to the notes database file.
+.SH FILES
+.TP
+.I ~/.config/topdeck/config.json
+User configuration file.
+.TP
+.I ~/.local/share/topdeck/notes.db
+User notes database.
+.TP
+.I ~/.cache/topdeck/logs/
+Log files directory.
+.TP
+.I /etc/topdeck/config.json
+System-wide configuration file.
+.SH DEPENDENCIES
+TopDeck requires the following packages:
+.TP
+.B Required
+python3, python3-pyqt6, python3-psutil, python3-sqlalchemy
+.TP
+.B Recommended
+lm-sensors (for hardware sensor monitoring), python3-pyudev, python3-notify2
+.SH EXAMPLES
+.TP
+Start TopDeck in GUI mode:
+.B topdeck
+.TP
+Start with debug logging:
+.B topdeck --debug
+.TP
+Export system info to JSON:
+.B topdeck-cli --export json --output system-info.json
+.TP
+Use custom configuration:
+.B topdeck --config /path/to/config.json
+.SH BUGS
+Report bugs to: https://github.com/topdeck/topdeck/issues
+.SH AUTHOR
+TopDeck Development Team <dev@topdeck.local>
+.SH COPYRIGHT
+Copyright (C) 2024 TopDeck Development Team.
+License MIT: MIT License <https://opensource.org/licenses/MIT>.
+.br
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+.SH SEE ALSO
+.BR htop (1),
+.BR top (1),
+.BR iotop (1),
+.BR nethogs (8),
+.BR sensors (1)

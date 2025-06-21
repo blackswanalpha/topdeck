@@ -1,0 +1,61 @@
+{
+    "name": "TopDeck - Linux Desktop System Monitor",
+    "short_name": "TopDeck",
+    "description": "Comprehensive Linux desktop system monitoring application with modern UI and extensible architecture",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#667eea",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "lang": "en",
+    "categories": ["productivity", "utilities", "developer"],
+    "icons": [
+        {
+            "src": "images/topdeck-logo.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/topdeck-logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "images/topdeck-screenshot.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "label": "TopDeck main interface"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Getting Started",
+            "short_name": "Get Started",
+            "description": "Quick start guide for TopDeck",
+            "url": "/pages/getting-started.html",
+            "icons": [
+                {
+                    "src": "images/topdeck-logo.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Downloads",
+            "short_name": "Download",
+            "description": "Download TopDeck packages",
+            "url": "/#downloads",
+            "icons": [
+                {
+                    "src": "images/topdeck-logo.png",
+                    "sizes": "96x96"
+                }
+            ]
+        }
+    ]
+}
