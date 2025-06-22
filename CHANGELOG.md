@@ -28,6 +28,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive error handling and logging system
 - Complete test suite with unit and integration tests
 - Professional documentation and user guides
+- **Comprehensive CLI System**: Unified command-line interface with all subcommands
+- **Post-Installation Configuration**: Automated setup and configuration system
+- **Package Distribution**: .deb, .rpm, and universal .tar.gz packages
+- **Hardware Detection**: Automatic hardware detection and optimization
+- **System Integration**: Desktop environment integration and systemd services
+
+### Fixed
+- **Critical CLI Fix**: Resolved `'Namespace' object has no attribute 'minimized'` error
+  - **Issue**: CLI dispatcher tried to access command-specific arguments not available for all subcommands
+  - **Root Cause**: Missing attribute checks in CLI argument parsing
+  - **Solution**: Added proper `hasattr()` checks throughout CLI dispatcher
+  - **Impact**: All CLI commands now work reliably without attribute errors
+  - **Status**: ✅ Completely resolved in v1.0.0
+- Enhanced CLI validation in package installation scripts
+- Improved error handling in configuration management
+- Fixed hardware detection edge cases
+- Resolved desktop integration issues on various distributions
+
+### Changed
+- Updated README.md with accurate, tested CLI command examples
+- Enhanced installation verification with comprehensive CLI testing
+- Improved troubleshooting documentation with CLI fixes
+- Updated landing page to showcase working CLI system
+- Revised package post-installation scripts with CLI validation
+- Enhanced universal installer with CLI verification steps
 
 ### Features
 - **System Monitoring**: CPU, memory, disk, network, sensors, power, processes
@@ -57,6 +82,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Developer documentation for plugin creation
 - Architecture guide for technical understanding
 - Installation and configuration instructions
+- Comprehensive CLI documentation with working examples
+- Troubleshooting guide including CLI fixes
+
+### CLI Commands Reference (✅ All Verified Working)
+
+#### Main Commands
+```bash
+topdeck                    # Launch GUI application (default)
+topdeck launch             # Launch GUI application explicitly
+topdeck launch --minimized # Start minimized to system tray
+topdeck launch --background # Start in background mode
+topdeck --version          # Show version information
+topdeck --help             # Show comprehensive help
+topdeck config             # Configuration management
+topdeck config --status    # Show configuration status
+topdeck setup              # First-time setup wizard
+topdeck validate           # System validation
+topdeck status             # System status and health check
+```
+
+#### Configuration Utilities
+```bash
+topdeck-config             # Post-installation configuration
+topdeck-config-cli         # CLI configuration interface
+topdeck-config-gui         # GUI configuration editor
+topdeck-setup-wizard       # Interactive setup wizard
+topdeck-config-validator   # Configuration validation
+```
+
+#### Installation Verification
+```bash
+# Verify installation after package installation
+topdeck --version          # Expected: TopDeck 1.0.0
+topdeck status             # Shows comprehensive system status
+topdeck --help             # Shows all available commands
+```
 
 ## [Unreleased]
 

@@ -1,0 +1,63 @@
+#!/bin/bash
+# TopDeck post-removal script for Debian/Ubuntu
+
+set -e
+
+BIN_DIR="/usr/local/bin"
+
+case "$1" in
+    remove|purge)
+        echo "Cleaning up TopDeck installation..."
+        
+        # Remove symlinks
+        for cmd in topdeck topdeck-config topdeck-config-cli topdeck-config-gui topdeck-setup-wizard topdeck-config-validator; do
+            if [ -L "$BIN_DIR/$cmd" ]; then
+                rm -f "$BIN_DIR/$cmd"
+            fi
+        done
+        
+        # Remove udev rules
+        if [ -f "/etc/udev/rules.d/99-topdeck.rules" ]; then
+            rm -f /etc/udev/rules.d/99-topdeck.rules
+            
+            # Reload udev rules
+            if command -v udevadm >/dev/null 2>&1; then
+                udevadm control --reload-rules >/dev/null 2>&1 || true
+                udevadm trigger >/dev/null 2>&1 || true
+            fi
+        fi
+        
+        # Remove systemd service files
+        if [ -f "/etc/systemd/system/topdeck@.service" ]; then
+            rm -f /etc/systemd/system/topdeck@.service
+            systemctl daemon-reload >/dev/null 2>&1 || true
+        fi
+        
+        # Update desktop database
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+        fi
+        
+        # Update icon cache
+        if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+        fi
+        ;;
+        
+    purge)
+        echo "Purging TopDeck configuration and data..."
+        
+        # Remove system directories (only if empty)
+        rmdir /etc/topdeck 2>/dev/null || true
+        rmdir /var/lib/topdeck 2>/dev/null || true
+        rmdir /var/log/topdeck 2>/dev/null || true
+        
+        echo "TopDeck has been completely removed."
+        echo "User data in home directories has been preserved."
+        echo "To remove user data, manually delete ~/.config/topdeck and ~/.local/share/topdeck"
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""
+TopDeck Setup Wizard Launcher
+GUI-based first-run setup wizard for TopDeck
+"""
+
+import sys
+import os
+from pathlib import Path
+
+# Add the src directory to Python path
+script_dir = Path(__file__).parent
+src_dir = script_dir / 'src'
+sys.path.insert(0, str(src_dir))
+
+try:
+    from config.setup_wizard import main
+    main()
+except ImportError as e:
+    print(f"Error: Could not import TopDeck setup wizard: {e}")
+    print("Please ensure TopDeck and PyQt6 are properly installed.")
+    sys.exit(1)
+except Exception as e:
+    print(f"Error: Setup wizard failed: {e}")
+    sys.exit(1)

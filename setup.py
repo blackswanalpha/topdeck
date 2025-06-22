@@ -92,8 +92,12 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "topdeck=main:main",
-            "topdeck-cli=main:main",
+            "topdeck=cli.main_cli:main",
+            "topdeck-config=config.topdeck_config:main",
+            "topdeck-config-cli=config.config_cli:main",
+            "topdeck-config-gui=config.config_gui:main",
+            "topdeck-setup-wizard=config.setup_wizard:main",
+            "topdeck-config-validator=config.config_validator:main",
         ],
         "gui_scripts": [
             "topdeck-gui=main:main",

@@ -1,0 +1,41 @@
+#!/bin/bash
+# TopDeck pre-removal script for Debian/Ubuntu
+
+set -e
+
+# Stop any running TopDeck processes
+echo "Stopping TopDeck processes..."
+
+# Stop user services
+for user_home in /home/*; do
+    if [ -d "$user_home" ]; then
+        username=$(basename "$user_home")
+        
+        # Stop user service if running
+        if systemctl --user -M "$username@" is-active topdeck >/dev/null 2>&1; then
+            systemctl --user -M "$username@" stop topdeck >/dev/null 2>&1 || true
+            systemctl --user -M "$username@" disable topdeck >/dev/null 2>&1 || true
+        fi
+        
+        # Stop any running GUI instances
+        pkill -f -u "$username" "topdeck" >/dev/null 2>&1 || true
+    fi
+done
+
+# Stop system services
+for user_home in /home/*; do
+    if [ -d "$user_home" ]; then
+        username=$(basename "$user_home")
+        
+        if systemctl is-active "topdeck@$username" >/dev/null 2>&1; then
+            systemctl stop "topdeck@$username" >/dev/null 2>&1 || true
+            systemctl disable "topdeck@$username" >/dev/null 2>&1 || true
+        fi
+    fi
+done
+
+echo "TopDeck processes stopped."
+
+#DEBHELPER#
+
+exit 0

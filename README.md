@@ -77,33 +77,57 @@ TopDeck is a modern, feature-rich system monitoring application designed specifi
 
 ## 🚀 Installation
 
-### Option 1: Quick Install (Recommended)
+### Option 1: Package Installation (Recommended)
 
-Download and run the installation script:
+Download and install the latest package for your distribution:
 
+#### Ubuntu/Debian (.deb package)
 ```bash
-# Download the latest release
-wget https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck-install.sh
+# Download the latest .deb package
+wget https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck_1.0.0_amd64.deb
 
-# Make executable and run
-chmod +x topdeck-install.sh
-./topdeck-install.sh
+# Install the package
+sudo dpkg -i topdeck_1.0.0_amd64.deb
+
+# Install dependencies if needed
+sudo apt-get install -f
 ```
 
-### Option 2: Package Installation
-
-Download the latest `.tar.gz` package from [Releases](https://github.com/blackswanalpha/topdeck/releases):
-
+#### Fedora/RHEL (.rpm package)
 ```bash
-# Extract the package
+# Download the latest .rpm package
+wget https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck-1.0.0-1.x86_64.rpm
+
+# Install the package
+sudo rpm -i topdeck-1.0.0-1.x86_64.rpm
+
+# Or using dnf
+sudo dnf install topdeck-1.0.0-1.x86_64.rpm
+```
+
+#### Universal (.tar.gz package)
+```bash
+# Download the latest .tar.gz package
+wget https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck-1.0.0.tar.gz
+
+# Extract and install
 tar -xzf topdeck-1.0.0.tar.gz
 cd topdeck-1.0.0
+sudo ./install.sh
+```
 
-# Install using pip
-pip install .
+### Option 2: Quick Install Script
 
-# Or install system-wide
-sudo pip install .
+Download and run the automated installation script:
+
+```bash
+# Download and run the installation script
+curl -fsSL https://raw.githubusercontent.com/blackswanalpha/topdeck/main/install.sh | bash
+
+# Or download first, then run
+wget https://raw.githubusercontent.com/blackswanalpha/topdeck/main/install.sh
+chmod +x install.sh
+./install.sh
 ```
 
 ### Option 3: From Source
@@ -118,73 +142,234 @@ pip install -r requirements.txt
 
 # Install the application
 pip install -e .
+
+# Run post-installation configuration
+topdeck config --setup
 ```
 
-### Post-Installation Setup
+### Post-Installation Configuration
 
-1. **Install optional system packages** (for enhanced functionality):
-   ```bash
-   # Ubuntu/Debian
-   sudo apt install lm-sensors
+After installation, TopDeck provides a comprehensive configuration system:
 
-   # Fedora/RHEL
-   sudo dnf install lm_sensors
+#### Automatic Setup (Recommended)
+```bash
+# Run the interactive setup wizard
+topdeck setup
 
-   # openSUSE
-   sudo zypper install sensors
-   ```
+# Or run automated configuration
+topdeck config --auto-setup
+```
 
-2. **Initialize sensors** (if installed):
-   ```bash
-   sudo sensors-detect
-   ```
+#### Manual Configuration
+```bash
+# Check system status and requirements
+topdeck status
 
-3. **Verify installation**:
-   ```bash
-   topdeck --version
-   ```
+# Run configuration utility
+topdeck config
+
+# Validate configuration
+topdeck validate
+```
+
+#### Hardware Detection and Optimization
+TopDeck automatically detects your hardware and optimizes settings:
+
+```bash
+# View detected hardware
+topdeck config --hardware-info
+
+# Setup hardware monitoring (sensors, GPU, etc.)
+topdeck config --setup-hardware
+
+# Configure system integration
+topdeck config --setup-services
+```
+
+### System Integration
+
+TopDeck integrates deeply with your Linux system:
+
+1. **Service Installation**: Automatic systemd service setup for background monitoring
+2. **Desktop Integration**: Menu entries, autostart, and system tray integration
+3. **Hardware Access**: Proper permissions for sensor and hardware monitoring
+4. **Theme Synchronization**: Automatic theme matching with your desktop environment
+
+### Verification
+
+Verify your installation with these tested commands:
+
+```bash
+# Check version and basic functionality
+topdeck --version
+# Expected output: TopDeck 1.0.0
+
+# Check system status
+topdeck status
+# Shows TopDeck GUI status, configuration, services, and hardware
+
+# Run system validation
+topdeck validate
+
+# View configuration status
+topdeck config --status
+
+# Test the GUI application (launches the interface)
+topdeck
+
+# Get help for any command
+topdeck --help
+topdeck config --help
+topdeck setup --help
+```
 
 ## 🎮 Usage
 
 ### Starting TopDeck
 
 ```bash
-# Start the GUI application
+# Start the GUI application (default command)
 topdeck
 
-# Start with debug logging
-topdeck --debug
+# Start the GUI application explicitly
+topdeck launch
 
-# Start minimized to system tray
-topdeck --minimized
+# Start with specific options
+topdeck launch --minimized     # Start minimized to system tray
+topdeck launch --background    # Start in background mode
 
-# Show help
+# Show version information
+topdeck --version
+
+# Show comprehensive help
+topdeck --help
+
+# Show help for specific commands
+topdeck launch --help
+topdeck config --help
+```
+
+### Comprehensive Command Line Interface
+
+TopDeck provides a powerful CLI system with multiple utilities:
+
+#### Main Commands
+
+```bash
+# Launch the main GUI application (default)
+topdeck
+
+# Launch the GUI application explicitly
+topdeck launch
+
+# Launch with specific options
+topdeck launch --minimized     # Start minimized to system tray
+topdeck launch --background    # Start in background mode
+
+# Run first-time setup wizard
+topdeck setup
+
+# Access configuration management
+topdeck config
+
+# Run system validation
+topdeck validate
+
+# Show system status
+topdeck status
+
+# Show version and help
+topdeck --version
 topdeck --help
 ```
 
-### Command Line Interface
-
-TopDeck also provides a CLI for automation and scripting:
+#### Configuration Management
 
 ```bash
-# Export system information
-topdeck-cli --export json --output system-info.json
+# Show current configuration
+topdeck config show
 
-# Monitor specific metrics
-topdeck-cli --monitor cpu,memory --interval 5
+# Set configuration values
+topdeck config set monitoring.update_interval 1000
+topdeck config set ui.theme dark
 
-# Generate reports
-topdeck-cli --report disk-usage --format pdf
+# Backup and restore
+topdeck config backup create
+topdeck config backup list
+topdeck config backup restore backup_20231201
+
+# Template management
+topdeck config template list
+topdeck config template apply "Gaming Setup"
+
+# Import/export configuration
+topdeck config export config.json
+topdeck config import config.json
+
+# Reset to defaults
+topdeck config reset
 ```
 
-### Configuration
+#### System Setup and Validation
 
-TopDeck stores configuration in standard Linux locations:
+```bash
+# Run automated system setup
+topdeck config --auto-setup
 
+# Setup specific components
+topdeck config --setup-hardware
+topdeck config --setup-services
+topdeck config --setup-desktop
+
+# Hardware detection
+topdeck config --hardware-info
+topdeck config --detect-sensors
+
+# System validation
+topdeck validate --comprehensive
+topdeck validate --integration-tests
+topdeck validate --report
+```
+
+#### Advanced CLI Tools
+
+TopDeck includes specialized CLI utilities:
+
+```bash
+# Configuration CLI (advanced management)
+topdeck-config-cli show
+topdeck-config-cli set monitoring update_interval 1000
+
+# Setup wizard (GUI-based first-run setup)
+topdeck-setup-wizard
+
+# Configuration GUI (visual configuration editor)
+topdeck-config-gui
+
+# System validator (comprehensive testing)
+topdeck-config-validator --validation-only
+topdeck-config-validator --integration-only
+```
+
+### Configuration System
+
+TopDeck features a comprehensive configuration management system:
+
+#### File Locations
 - **User config**: `~/.config/topdeck/config.json`
-- **System config**: `/etc/topdeck/config.json`
 - **User data**: `~/.local/share/topdeck/`
-- **Logs**: `~/.cache/topdeck/logs/`
+- **Cache and logs**: `~/.cache/topdeck/`
+- **System scripts**: `~/.config/topdeck/scripts/`
+- **Templates**: `~/.local/share/topdeck/templates/`
+- **Backups**: `~/.local/share/topdeck/backups/`
+
+#### Configuration Features
+- **Automatic Validation**: All configuration changes are validated
+- **Backup System**: Automatic backups before changes
+- **Template Management**: Save and apply configuration templates
+- **Migration Support**: Automatic configuration migration between versions
+- **Import/Export**: Share configurations between systems
+- **Hardware Detection**: Automatic optimization based on detected hardware
 
 ### Screenshots
 
@@ -196,13 +381,201 @@ TopDeck stores configuration in standard Linux locations:
   <p><em>Disk Usage Monitoring with Historical Charts</em></p>
 </div>
 
+## 🔧 Troubleshooting
+
+### Common Installation Issues
+
+#### Package Installation Problems
+```bash
+# If .deb installation fails
+sudo apt-get update
+sudo apt-get install -f
+
+# If .rpm installation fails
+sudo dnf check
+sudo dnf install python3-pyqt6
+
+# Missing dependencies
+sudo apt install python3-pip python3-venv  # Ubuntu/Debian
+sudo dnf install python3-pip python3-virtualenv  # Fedora
+```
+
+#### Permission Issues
+```bash
+# Fix hardware access permissions
+sudo usermod -a -G plugdev $USER
+sudo usermod -a -G dialout $USER
+
+# Reload groups (or log out/in)
+newgrp plugdev
+
+# Fix configuration directory permissions
+sudo chown -R $USER:$USER ~/.config/topdeck
+sudo chown -R $USER:$USER ~/.local/share/topdeck
+```
+
+#### Hardware Detection Issues
+```bash
+# Install and configure lm-sensors
+sudo apt install lm-sensors  # Ubuntu/Debian
+sudo dnf install lm_sensors  # Fedora
+
+# Run sensor detection
+sudo sensors-detect
+
+# Test sensor access
+sensors
+
+# For GPU monitoring (NVIDIA)
+sudo apt install nvidia-ml-py3
+
+# Validate hardware detection
+topdeck config --hardware-info
+```
+
+### Configuration Issues
+
+#### Configuration Validation Errors
+```bash
+# Check configuration status
+topdeck config --status
+
+# Validate current configuration
+topdeck validate
+
+# Reset to defaults if corrupted
+topdeck config reset
+
+# Restore from backup
+topdeck config backup list
+topdeck config backup restore <backup-name>
+```
+
+#### Service Integration Problems
+```bash
+# Check systemd service status
+systemctl --user status topdeck
+
+# Reload systemd configuration
+systemctl --user daemon-reload
+
+# Enable/start service manually
+systemctl --user enable topdeck.service
+systemctl --user start topdeck.service
+
+# Check service logs
+journalctl --user -u topdeck -f
+```
+
+#### Desktop Integration Issues
+```bash
+# Reinstall desktop integration
+topdeck config --setup-desktop
+
+# Check desktop entry
+ls ~/.local/share/applications/topdeck.desktop
+
+# Verify autostart
+ls ~/.config/autostart/topdeck.desktop
+
+# Update desktop database
+update-desktop-database ~/.local/share/applications
+```
+
+### Runtime Issues
+
+#### Application Won't Start
+```bash
+# Check for missing dependencies
+topdeck --version
+
+# Check system requirements and status
+topdeck status
+
+# Validate installation
+topdeck validate --comprehensive
+
+# Test CLI functionality
+topdeck --help
+```
+
+#### CLI Attribute Errors (Fixed in v1.0.0)
+If you encounter `'Namespace' object has no attribute 'minimized'` or similar errors:
+
+```bash
+# This issue was resolved in TopDeck v1.0.0
+# Update to the latest version:
+topdeck --version  # Should show 1.0.0 or higher
+
+# If you still see this error, reinstall TopDeck:
+# 1. Uninstall current version
+# 2. Download and install latest package
+# 3. Verify with: topdeck --version
+```
+
+**Note**: This error occurred in earlier versions when the CLI dispatcher tried to access command-specific arguments that weren't available for all subcommands. The issue has been resolved with proper attribute checking.
+
+#### Performance Issues
+```bash
+# Check system resources
+topdeck status
+
+# Reduce update frequency
+topdeck config set monitoring.update_interval 5000
+
+# Disable animations
+topdeck config set ui.enable_animations false
+
+# Disable resource-intensive features
+topdeck config set monitoring.enable_sensors false
+```
+
+#### Database Issues
+```bash
+# Check database status
+ls ~/.local/share/topdeck/databases/
+
+# Reinitialize databases
+topdeck config --reset-databases
+
+# Check database permissions
+chmod 644 ~/.local/share/topdeck/databases/*.db
+```
+
+### Getting Help
+
+If you encounter issues not covered here:
+
+1. **Check the logs**:
+   ```bash
+   tail -f ~/.cache/topdeck/logs/topdeck.log
+   ```
+
+2. **Run comprehensive validation**:
+   ```bash
+   topdeck validate --report
+   ```
+
+3. **Gather system information**:
+   ```bash
+   topdeck config --system-info > system-info.txt
+   ```
+
+4. **Report the issue** on [GitHub Issues](https://github.com/blackswanalpha/topdeck/issues) with:
+   - System information
+   - Error logs
+   - Steps to reproduce
+   - Expected vs actual behavior
+
 ## 📚 Documentation
 
 - **[Complete Overview](docs/TOPDECK_COMPLETE_OVERVIEW.md)**: Comprehensive feature documentation
 - **[Architecture Guide](docs/FOUNDATION_ARCHITECTURE.md)**: Technical architecture details
+- **[Configuration Guide](docs/CONFIGURATION.md)**: Detailed configuration documentation
 - **[Plugin Development](docs/PLUGIN_FRAMEWORK.md)**: Creating custom plugins
 - **[API Reference](docs/api/)**: Complete API documentation
 - **[User Guide](docs/user-guide/)**: Step-by-step usage instructions
+- **[Troubleshooting](docs/TROUBLESHOOTING.md)**: Extended troubleshooting guide
 
 ## 🧪 Development
 
@@ -255,16 +628,37 @@ TopDeck/
 │   ├── models/                   # Data models
 │   │   ├── database.py           # Database configuration
 │   │   └── notes.py              # Notes data model
+│   ├── config/                   # Configuration system
+│   │   ├── topdeck_config.py     # Main configuration utility
+│   │   ├── config_manager.py     # Configuration management
+│   │   ├── config_cli.py         # CLI configuration interface
+│   │   ├── config_gui.py         # GUI configuration interface
+│   │   ├── config_validator.py   # Configuration validation
+│   │   ├── setup_wizard.py       # First-run setup wizard
+│   │   ├── hardware_setup.py     # Hardware detection and setup
+│   │   ├── system_integration.py # System service integration
+│   │   ├── system_scripts.py     # Integration script management
+│   │   └── maintenance.py        # System maintenance tasks
 │   └── resources/                # Assets and resources
 │       ├── styles/               # CSS stylesheets
 │       └── icons/                # Application icons
 ├── docs/                         # Documentation
 ├── tests/                        # Test suite
-├── config/                       # Configuration files
 ├── packaging/                    # Package building scripts
-├── requirements.txt              # Python dependencies
-├── setup.py                      # Package setup
-└── README.md                     # This file
+│   ├── deb/                      # Debian package configuration
+│   ├── rpm/                      # RPM package configuration
+│   └── scripts/                  # Installation and build scripts
+├── topdeck                       # Main CLI dispatcher
+├── topdeck-config               # Configuration utility
+├── topdeck-config-cli           # CLI configuration interface
+├── topdeck-config-gui           # GUI configuration interface
+├── topdeck-setup-wizard         # First-run setup wizard
+├── topdeck-config-validator     # Configuration validator
+├── install.sh                   # Installation script
+├── requirements.txt             # Python dependencies
+├── setup.py                     # Package setup
+├── pyproject.toml               # Modern Python packaging
+└── README.md                    # This file
 ```
 
 ### Architecture Overview

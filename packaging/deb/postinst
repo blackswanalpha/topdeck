@@ -1,0 +1,160 @@
+#!/bin/bash
+# TopDeck post-installation script for Debian/Ubuntu
+
+set -e
+
+# Package information
+PACKAGE_NAME="topdeck"
+INSTALL_DIR="/usr/share/topdeck"
+BIN_DIR="/usr/local/bin"
+
+echo "Configuring TopDeck..."
+
+# Create symlinks for CLI commands
+if [ -d "$INSTALL_DIR" ]; then
+    # Main topdeck command
+    if [ -f "$INSTALL_DIR/topdeck" ]; then
+        ln -sf "$INSTALL_DIR/topdeck" "$BIN_DIR/topdeck"
+    fi
+    
+    # Configuration utilities
+    for cmd in topdeck-config topdeck-config-cli topdeck-config-gui topdeck-setup-wizard topdeck-config-validator; do
+        if [ -f "$INSTALL_DIR/$cmd" ]; then
+            ln -sf "$INSTALL_DIR/$cmd" "$BIN_DIR/$cmd"
+        fi
+    done
+fi
+
+# Update desktop database
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+fi
+
+# Update icon cache
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+# Create system group for hardware access
+if ! getent group plugdev >/dev/null; then
+    groupadd -r plugdev || true
+fi
+
+# Setup udev rules for hardware access
+cat > /etc/udev/rules.d/99-topdeck.rules << 'EOF'
+# TopDeck hardware monitoring rules
+# Allow users in plugdev group to access hardware sensors
+SUBSYSTEM=="hwmon", GROUP="plugdev", MODE="0664"
+SUBSYSTEM=="thermal", GROUP="plugdev", MODE="0664"
+KERNEL=="event*", SUBSYSTEM=="input", GROUP="plugdev", MODE="0664"
+EOF
+
+# Reload udev rules
+if command -v udevadm >/dev/null 2>&1; then
+    udevadm control --reload-rules >/dev/null 2>&1 || true
+    udevadm trigger >/dev/null 2>&1 || true
+fi
+
+# Create system directories
+mkdir -p /etc/topdeck
+mkdir -p /var/lib/topdeck
+mkdir -p /var/log/topdeck
+
+# Set proper permissions
+chmod 755 /etc/topdeck
+chmod 755 /var/lib/topdeck
+chmod 755 /var/log/topdeck
+
+# Install systemd system service template
+if [ -d "/etc/systemd/system" ]; then
+    cat > /etc/systemd/system/topdeck@.service << 'EOF'
+[Unit]
+Description=TopDeck System Monitor for %i
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+ExecStart=/usr/local/bin/topdeck --background
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+WorkingDirectory=/home/%i
+Environment=HOME=/home/%i
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/%i/.local/share/topdeck /home/%i/.cache/topdeck
+
+# Resource limits
+MemoryMax=256M
+CPUQuota=25%
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+    # Reload systemd
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+
+# Validate CLI installation
+echo "Validating TopDeck CLI installation..."
+CLI_VALIDATION_FAILED=false
+
+# Test main topdeck command
+if ! command -v topdeck >/dev/null 2>&1; then
+    echo "Warning: 'topdeck' command not found in PATH"
+    CLI_VALIDATION_FAILED=true
+else
+    # Test version command
+    if ! topdeck --version >/dev/null 2>&1; then
+        echo "Warning: 'topdeck --version' failed"
+        CLI_VALIDATION_FAILED=true
+    fi
+
+    # Test help command
+    if ! topdeck --help >/dev/null 2>&1; then
+        echo "Warning: 'topdeck --help' failed"
+        CLI_VALIDATION_FAILED=true
+    fi
+fi
+
+# Test configuration utilities
+for cmd in topdeck-config topdeck-config-cli topdeck-setup-wizard; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "Warning: '$cmd' command not found in PATH"
+        CLI_VALIDATION_FAILED=true
+    fi
+done
+
+if [ "$CLI_VALIDATION_FAILED" = true ]; then
+    echo "Warning: Some CLI commands failed validation. You may need to:"
+    echo "  - Log out and log back in to refresh your PATH"
+    echo "  - Run 'hash -r' to refresh command cache"
+    echo "  - Check that /usr/local/bin is in your PATH"
+else
+    echo "✅ CLI validation successful!"
+fi
+
+echo ""
+echo "TopDeck installation completed successfully!"
+echo ""
+echo "To get started:"
+echo "  1. Verify installation: topdeck --version"
+echo "  2. Check system status: topdeck status"
+echo "  3. Run setup wizard: topdeck setup"
+echo "  4. Add your user to the plugdev group: sudo usermod -a -G plugdev \$USER"
+echo "  5. Log out and log back in for group changes to take effect"
+echo "  6. Launch the application: topdeck"
+echo ""
+echo "For more information, visit: https://github.com/blackswanalpha/topdeck"
+
+#DEBHELPER#
+
+exit 0

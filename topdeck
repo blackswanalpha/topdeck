@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""
+TopDeck Main CLI Dispatcher
+Unified command-line interface for all TopDeck functionality
+"""
+
+import sys
+import os
+from pathlib import Path
+
+# Determine the installation directory
+if os.path.islink(__file__):
+    # If this is a symlink (installed via package manager)
+    script_dir = Path(os.readlink(__file__)).parent
+else:
+    # If this is the actual file (development or manual install)
+    script_dir = Path(__file__).parent
+
+# Add the CLI module to Python path
+src_dir = script_dir / 'src'
+if src_dir.exists():
+    sys.path.insert(0, str(src_dir))
+else:
+    # Try system installation paths
+    possible_paths = [
+        '/usr/share/topdeck/src',
+        '/usr/local/share/topdeck/src',
+        '/opt/topdeck/src'
+    ]
+    for path in possible_paths:
+        if Path(path).exists():
+            sys.path.insert(0, path)
+            break
+
+try:
+    from cli.main_cli import main
+    sys.exit(main())
+except ImportError as e:
+    print(f"Error: Could not import TopDeck CLI module: {e}")
+    print("Please ensure TopDeck is properly installed.")
+    print("Try running: topdeck config --status")
+    sys.exit(1)
+except Exception as e:
+    print(f"Error: TopDeck CLI failed: {e}")
+    sys.exit(1)

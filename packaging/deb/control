@@ -1,0 +1,30 @@
+Package: topdeck
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.8), python3-pyqt6, python3-pip, python3-setuptools, systemd
+Recommends: lm-sensors, nvidia-ml-py3, python3-psutil
+Suggests: sensors-detect
+Maintainer: Victor Mbugua <kamandembugua18@gmail.com>
+Homepage: https://github.com/blackswanalpha/topdeck
+Description: Modern Linux Desktop System Monitor
+ TopDeck is a comprehensive system monitoring application for Linux desktop
+ environments. It provides real-time monitoring of system resources including
+ CPU, memory, disk usage, network activity, hardware sensors, and power
+ management.
+ .
+ Key Features:
+  * Real-time system monitoring with modern PyQt6 interface
+  * Comprehensive hardware detection and sensor monitoring
+  * Disk usage analysis with visual charts and alerts
+  * Process management and network monitoring
+  * Notes system with SQLite database
+  * Plugin framework for extensibility
+  * Desktop environment integration
+  * Configurable alerts and notifications
+  * Historical data tracking and reporting
+ .
+ TopDeck integrates seamlessly with major Linux desktop environments
+ including GNOME, KDE, XFCE, and others, providing system tray integration,
+ autostart capabilities, and theme synchronization.

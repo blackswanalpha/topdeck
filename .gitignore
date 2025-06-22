@@ -208,3 +208,6 @@ test-reports/
 *.tmp
 *.temp
 .temporary/
+
+# Social media content (not for public repo)
+social/

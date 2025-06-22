@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""
+TopDeck Configuration Command-Line Utility
+Executable script for post-installation configuration
+"""
+
+import sys
+import os
+from pathlib import Path
+
+# Add the src directory to Python path
+script_dir = Path(__file__).parent
+src_dir = script_dir / 'src'
+sys.path.insert(0, str(src_dir))
+
+try:
+    from config.topdeck_config import main
+    main()
+except ImportError as e:
+    print(f"Error: Could not import TopDeck configuration module: {e}")
+    print("Please ensure TopDeck is properly installed.")
+    sys.exit(1)
+except Exception as e:
+    print(f"Error: Configuration failed: {e}")
+    sys.exit(1)

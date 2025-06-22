@@ -224,6 +224,100 @@
         </div>
     </section>
 
+    <!-- CLI Section -->
+    <section class="cli-showcase">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful Command Line Interface</h2>
+                <p class="section-description">
+                    Complete CLI system with unified commands for automation and scripting
+                </p>
+            </div>
+
+            <div class="cli-content">
+                <div class="cli-demo">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons">
+                                <span class="terminal-button red"></span>
+                                <span class="terminal-button yellow"></span>
+                                <span class="terminal-button green"></span>
+                            </div>
+                            <span class="terminal-title">TopDeck CLI</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">topdeck --version</span>
+                            </div>
+                            <div class="terminal-output">TopDeck 1.0.0</div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">topdeck status</span>
+                            </div>
+                            <div class="terminal-output">
+                                TopDeck System Status<br>
+                                ✅ TopDeck GUI: Running<br>
+                                📋 Configuration: Valid<br>
+                                ⚙️ Service Status: Active<br>
+                                🖥️ Hardware Status: Available
+                            </div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span class="terminal-command">topdeck config --help</span>
+                            </div>
+                            <div class="terminal-output">
+                                Configuration management commands:<br>
+                                --status    Show configuration status<br>
+                                --setup     Run automated setup<br>
+                                --validate  Validate configuration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cli-features">
+                    <h3 class="cli-features-title">CLI Commands</h3>
+                    <div class="cli-commands">
+                        <div class="cli-command">
+                            <code class="command-code">topdeck</code>
+                            <span class="command-desc">Launch GUI application</span>
+                        </div>
+                        <div class="cli-command">
+                            <code class="command-code">topdeck status</code>
+                            <span class="command-desc">Show system status</span>
+                        </div>
+                        <div class="cli-command">
+                            <code class="command-code">topdeck config</code>
+                            <span class="command-desc">Configuration management</span>
+                        </div>
+                        <div class="cli-command">
+                            <code class="command-code">topdeck setup</code>
+                            <span class="command-desc">Run setup wizard</span>
+                        </div>
+                        <div class="cli-command">
+                            <code class="command-code">topdeck validate</code>
+                            <span class="command-desc">System validation</span>
+                        </div>
+                    </div>
+
+                    <div class="cli-benefits">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>✅ Unified command structure</li>
+                            <li>✅ Automation-friendly</li>
+                            <li>✅ Comprehensive help system</li>
+                            <li>✅ Script integration</li>
+                            <li>✅ System PATH integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Screenshots Section -->
     <section class="screenshots">
         <div class="container">
@@ -278,12 +372,15 @@
                         <i class="fas fa-magic"></i>
                         Automated Script
                     </h3>
-                    <p class="method-description">Recommended for most users</p>
+                    <p class="method-description">Recommended - includes CLI validation</p>
                     <div class="code-block">
                         <code>curl -sSL https://raw.githubusercontent.com/blackswanalpha/topdeck/main/install.sh | bash</code>
                         <button class="copy-btn" data-clipboard-text="curl -sSL https://raw.githubusercontent.com/blackswanalpha/topdeck/main/install.sh | bash">
                             <i class="fas fa-copy"></i>
                         </button>
+                    </div>
+                    <div class="install-verify">
+                        <small>Verify installation: <code>topdeck --version</code></small>
                     </div>
                 </div>
 
@@ -331,10 +428,42 @@
             <div class="download-cards">
                 <div class="download-card">
                     <div class="download-icon">
+                        <i class="fab fa-ubuntu"></i>
+                    </div>
+                    <h3 class="download-title">Debian Package</h3>
+                    <p class="download-description">For Ubuntu, Debian, and derivatives</p>
+                    <div class="download-info">
+                        <span class="download-version">v1.0.0</span>
+                        <span class="download-size">~2.8 MB</span>
+                    </div>
+                    <a href="https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck_1.0.0_amd64.deb" class="btn btn-download">
+                        <i class="fas fa-download"></i>
+                        Download .deb
+                    </a>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fab fa-fedora"></i>
+                    </div>
+                    <h3 class="download-title">RPM Package</h3>
+                    <p class="download-description">For Fedora, RHEL, openSUSE, and derivatives</p>
+                    <div class="download-info">
+                        <span class="download-version">v1.0.0</span>
+                        <span class="download-size">~2.8 MB</span>
+                    </div>
+                    <a href="https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck-1.0.0-1.x86_64.rpm" class="btn btn-download">
+                        <i class="fas fa-download"></i>
+                        Download .rpm
+                    </a>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-icon">
                         <i class="fas fa-file-archive"></i>
                     </div>
-                    <h3 class="download-title">Source Package</h3>
-                    <p class="download-description">Complete source code with all dependencies</p>
+                    <h3 class="download-title">Universal Package</h3>
+                    <p class="download-description">Source package with installation script</p>
                     <div class="download-info">
                         <span class="download-version">v1.0.0</span>
                         <span class="download-size">~2.5 MB</span>
@@ -342,22 +471,6 @@
                     <a href="https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck-1.0.0.tar.gz" class="btn btn-download">
                         <i class="fas fa-download"></i>
                         Download .tar.gz
-                    </a>
-                </div>
-
-                <div class="download-card">
-                    <div class="download-icon">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <h3 class="download-title">Python Wheel</h3>
-                    <p class="download-description">Pre-built Python package for quick installation</p>
-                    <div class="download-info">
-                        <span class="download-version">v1.0.0</span>
-                        <span class="download-size">~1.8 MB</span>
-                    </div>
-                    <a href="https://github.com/blackswanalpha/topdeck/releases/latest/download/topdeck-1.0.0-py3-none-any.whl" class="btn btn-download">
-                        <i class="fas fa-download"></i>
-                        Download .whl
                     </a>
                 </div>
 
@@ -375,6 +488,16 @@
                         <i class="fas fa-external-link-alt"></i>
                         View Release
                     </a>
+                </div>
+            </div>
+
+            <div class="download-verification">
+                <h3>After Installation</h3>
+                <p>Verify your installation with these commands:</p>
+                <div class="verification-commands">
+                    <code>topdeck --version</code>
+                    <code>topdeck status</code>
+                    <code>topdeck --help</code>
                 </div>
             </div>
         </div>

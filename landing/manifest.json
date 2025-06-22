@@ -48,8 +48,32 @@
         {
             "name": "Downloads",
             "short_name": "Download",
-            "description": "Download TopDeck packages",
+            "description": "Download TopDeck packages (.deb, .rpm, .tar.gz)",
             "url": "/#downloads",
+            "icons": [
+                {
+                    "src": "images/topdeck-logo.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Installation Guide",
+            "short_name": "Install",
+            "description": "Complete installation and configuration guide",
+            "url": "/pages/installation.html",
+            "icons": [
+                {
+                    "src": "images/topdeck-logo.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "Configuration",
+            "short_name": "Config",
+            "description": "Configuration management and CLI tools",
+            "url": "/pages/configuration.html",
             "icons": [
                 {
                     "src": "images/topdeck-logo.png",
