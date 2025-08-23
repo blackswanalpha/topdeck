@@ -387,6 +387,34 @@ class ConfigurationManager:
 
         return backups
 
+    def restore_backup(self, backup_path: Path) -> bool:
+        """Restore configuration from a backup"""
+        if not backup_path.exists():
+            logger.error(f"Backup file {backup_path} not found")
+            return False
+
+        try:
+            # Create a backup of the current config before restoring
+            if self.main_config_file.exists():
+                self.create_backup()
+
+            if backup_path.suffix == '.gz':
+                # Decompress and restore
+                import gzip
+                with gzip.open(backup_path, 'rb') as f_in:
+                    with open(self.main_config_file, 'wb') as f_out:
+                        shutil.copyfileobj(f_in, f_out)
+            else:
+                # Direct copy
+                shutil.copy2(backup_path, self.main_config_file)
+
+            logger.info(f"Configuration restored from {backup_path}")
+            return True
+
+        except Exception as e:
+            logger.error(f"Failed to restore backup: {e}")
+            return False
+
     def migrate_configuration(self, old_version: str, new_version: str) -> bool:
         """Migrate configuration between versions"""
         try:

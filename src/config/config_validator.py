@@ -298,6 +298,75 @@ class ConfigurationValidator:
     def _validate_hardware_detection(self) -> Tuple[bool, List[str]]:
         """Validate hardware detection capabilities"""
         errors = []
+        # Check for lm-sensors
+        try:
+            result = subprocess.run(['sensors'], capture_output=True, text=True, timeout=5)
+            if result.returncode != 0:
+                if "command not found" in result.stderr.lower():
+                    errors.append("`lm-sensors` is not installed. Hardware sensor monitoring will be unavailable.")
+                else:
+                    errors.append(f"Error running `sensors` command: {result.stderr}")
+        except FileNotFoundError:
+            errors.append("`lm-sensors` is not installed or not in PATH. Hardware sensor monitoring will be unavailable.")
+        except subprocess.TimeoutExpired:
+            errors.append("`sensors` command timed out. Hardware sensor monitoring may be slow or non-functional.")
+        except Exception as e:
+            errors.append(f"An unexpected error occurred while checking for `sensors`: {e}")
+
+        return len(errors) == 0, errors
+
+    def _validate_network_connectivity(self) -> Tuple[bool, List[str]]:
+        """Validate network connectivity and monitoring"""
+        errors = []
+
+        # Test basic network connectivity
+        try:
+            import socket
+            socket.create_connection(("8.8.8.8", 53), timeout=3)
+        except Exception as e:
+            errors.append(f"Network connectivity test failed: {e}")
+
+        # Test network interface detection
+        try:
+            net_dir = Path('/sys/class/net')
+            if net_dir.exists():
+                interfaces = [iface.name for iface in net_dir.iterdir() if iface.name != 'lo']
+                if not interfaces:
+                    errors.append("No network interfaces detected")
+            else:
+                errors.append("Network interface directory not accessible")
+        except Exception as e:
+            errors.append(f"Network interface detection failed: {e}")
+
+        return len(errors) == 0, errors
+
+    def _validate_backup_system(self) -> Tuple[bool, List[str]]:
+        """Validate backup system functionality"""
+        errors = []
+
+        try:
+            from .config_manager import ConfigurationManager
+            config_manager = ConfigurationManager()
+
+            # Test backup creation
+            backup_path = config_manager.create_backup()
+            if backup_path and backup_path.exists():
+                # Test backup listing
+                backups = config_manager.list_backups()
+                if not backups:
+                    errors.append("Backup listing failed")
+
+                # Cleanup test backup
+                backup_path.unlink()
+            else:
+                errors.append("Backup creation failed")
+
+        except ImportError:
+            errors.append("Configuration manager module not available")
+        except Exception as e:
+            errors.append(f"Backup system test failed: {e}")
+
+        return len(errors) == 0, errors
 
     def run_integration_tests(self) -> Tuple[bool, List[str]]:
         """Run integration tests for configuration system"""
@@ -751,79 +820,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-            detector = HardwareDetector()
-
-            # Test CPU detection
-            cpu_info = detector._detect_cpu()
-            if not cpu_info.get('model'):
-                errors.append("CPU detection failed")
-
-            # Test memory detection
-            memory_info = detector._detect_memory()
-            if not memory_info.get('total_gb'):
-                errors.append("Memory detection failed")
-
-            # Test storage detection
-            storage_info = detector._detect_storage()
-            if not storage_info.get('devices'):
-                errors.append("Storage detection failed")
-
-        except ImportError:
-            errors.append("Hardware detection module not available")
-        except Exception as e:
-            errors.append(f"Hardware detection error: {e}")
-
-        return len(errors) == 0, errors
-
-    def _validate_network_connectivity(self) -> Tuple[bool, List[str]]:
-        """Validate network connectivity and monitoring"""
-        errors = []
-
-        # Test basic network connectivity
-        try:
-            import socket
-            socket.create_connection(("8.8.8.8", 53), timeout=3)
-        except Exception as e:
-            errors.append(f"Network connectivity test failed: {e}")
-
-        # Test network interface detection
-        try:
-            net_dir = Path('/sys/class/net')
-            if net_dir.exists():
-                interfaces = [iface.name for iface in net_dir.iterdir() if iface.name != 'lo']
-                if not interfaces:
-                    errors.append("No network interfaces detected")
-            else:
-                errors.append("Network interface directory not accessible")
-        except Exception as e:
-            errors.append(f"Network interface detection failed: {e}")
-
-        return len(errors) == 0, errors
-
-    def _validate_backup_system(self) -> Tuple[bool, List[str]]:
-        """Validate backup system functionality"""
-        errors = []
-
-        try:
-            from .config_manager import ConfigurationManager
-            config_manager = ConfigurationManager()
-
-            # Test backup creation
-            backup_path = config_manager.create_backup()
-            if backup_path and backup_path.exists():
-                # Test backup listing
-                backups = config_manager.list_backups()
-                if not backups:
-                    errors.append("Backup listing failed")
-
-                # Cleanup test backup
-                backup_path.unlink()
-            else:
-                errors.append("Backup creation failed")
-
-        except ImportError:
-            errors.append("Configuration manager module not available")
-        except Exception as e:
-            errors.append(f"Backup system test failed: {e}")
-
-        return len(errors) == 0, errors
