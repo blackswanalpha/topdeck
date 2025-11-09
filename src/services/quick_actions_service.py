@@ -3,6 +3,7 @@
 import os
 import subprocess
 import json
+import shlex
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Callable
 from datetime import datetime
@@ -176,21 +177,33 @@ class QuickActionsService(BaseService):
     
     def _execute_command(self, action: QuickAction) -> Dict[str, Any]:
         """Execute shell command action.
-        
+
+        SECURITY NOTE: Commands are executed with shell=True to support shell features
+        (pipes, redirects, etc.). Commands should only come from trusted sources
+        (configuration files, not untrusted user input at runtime).
+
         Args:
             action: Command action to execute
-            
+
         Returns:
             Execution result
         """
         try:
+            # Validate command is not empty
+            if not action.command or not action.command.strip():
+                return {"success": False, "error": "Command is empty"}
+
             if action.run_in_terminal:
-                # Open in terminal
-                terminal_cmd = f"gnome-terminal -- bash -c '{action.command}; read -p \"Press Enter to continue...\"'"
+                # Open in terminal - properly escape the command to prevent injection
+                # Use shlex.quote to safely embed the command in the terminal command
+                escaped_command = shlex.quote(f"{action.command}; read -p 'Press Enter to continue...'")
+                terminal_cmd = f"gnome-terminal -- bash -c {escaped_command}"
                 subprocess.Popen(terminal_cmd, shell=True)
                 return {"success": True, "message": f"Command started in terminal: {action.name}"}
             else:
-                # Run directly
+                # Run directly with shell=True
+                # Note: shell=True is used here to support shell features like pipes, redirects, etc.
+                # Commands should only come from trusted configuration, not untrusted user input
                 result = subprocess.run(
                     action.command,
                     shell=True,
@@ -198,7 +211,7 @@ class QuickActionsService(BaseService):
                     text=True,
                     timeout=30
                 )
-                
+
                 if result.returncode == 0:
                     return {
                         "success": True,

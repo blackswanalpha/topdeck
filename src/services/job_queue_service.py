@@ -581,13 +581,23 @@ class JobQueueService(BaseService):
         self.task_executors[TaskActionType.INTERNAL] = self._execute_internal
 
     def _execute_command(self, task: Task, execution: TaskExecution) -> Dict[str, Any]:
-        """Execute shell command task."""
+        """Execute shell command task.
+
+        SECURITY NOTE: Commands are executed with shell=True to support shell features
+        (pipes, redirects, environment variables, etc.). Commands should only come from
+        trusted sources (task definitions, not untrusted user input at runtime).
+        Ensure proper validation of task commands before adding them to the queue.
+        """
         import subprocess
         import os
 
         execution.add_log(f"Executing command: {task.action.command}")
 
         try:
+            # Validate command is not empty
+            if not task.action.command or not task.action.command.strip():
+                raise ValueError("Task command is empty")
+
             result = subprocess.run(
                 task.action.command,
                 shell=True,

@@ -505,6 +505,11 @@ class TaskSchedulerService(BaseService):
 
         Returns:
             Execution result
+
+        SECURITY NOTE: Commands are executed with shell=True to support shell features
+        (pipes, redirects, environment variables, etc.). Commands should only come from
+        trusted sources (scheduled task definitions, not untrusted user input at runtime).
+        Ensure proper validation of task commands before scheduling them.
         """
         import subprocess
         import os
@@ -512,6 +517,10 @@ class TaskSchedulerService(BaseService):
         execution.add_log(f"Executing command: {task.action.command}")
 
         try:
+            # Validate command is not empty
+            if not task.action.command or not task.action.command.strip():
+                raise ValueError("Task command is empty")
+
             result = subprocess.run(
                 task.action.command,
                 shell=True,
