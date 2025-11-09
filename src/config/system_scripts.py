@@ -298,6 +298,50 @@ get_cpu_governor() {
                 \\"cpu\\": $cpu_num,
                 \\"current\\": \\"$current_governor\\",
                 \\"available\\": \\"$available_governors\\"
+            }"
+        fi
+    done
+
+    governor_data="$governor_data]"
+    echo "$governor_data"
+}
+
+# Main script logic
+case "$1" in
+    "status")
+        get_power_status
+        ;;
+    "profile")
+        if [ -z "$2" ]; then
+            echo "Usage: $0 profile <profile_name>"
+            exit 1
+        fi
+        set_power_profile "$2"
+        ;;
+    "governors")
+        get_cpu_governors
+        ;;
+    *)
+        echo "Usage: $0 {status|profile <name>|governors}"
+        exit 1
+        ;;
+esac
+'''
+
+        try:
+            script_file = self.script_dir / 'power_management.sh'
+            with open(script_file, 'w') as f:
+                f.write(script_content)
+
+            # Make script executable
+            script_file.chmod(0o755)
+
+            logger.info(f"Power management script created: {script_file}")
+            return True
+
+        except Exception as e:
+            logger.error(f"Failed to create power management script: {e}")
+            return False
 
 class NotificationScript:
     """Desktop notification integration script"""
@@ -906,129 +950,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-    governor_data="$governor_data]}"
-    echo "$governor_data"
-}
-
-# Function to set power profile
-set_power_profile() {
-    local profile="$1"
-
-    case "$profile" in
-        "performance")
-            log_message "Setting performance power profile"
-            # Set CPU governor to performance
-            for cpu in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
-                if [ -f "$cpu" ] && [ -w "$cpu" ]; then
-                    echo "performance" > "$cpu" 2>/dev/null || true
-                fi
-            done
-            ;;
-        "powersave")
-            log_message "Setting power save profile"
-            # Set CPU governor to powersave
-            for cpu in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
-                if [ -f "$cpu" ] && [ -w "$cpu" ]; then
-                    echo "powersave" > "$cpu" 2>/dev/null || true
-                fi
-            done
-            ;;
-        "balanced")
-            log_message "Setting balanced power profile"
-            # Set CPU governor to ondemand or schedutil
-            for cpu in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
-                if [ -f "$cpu" ] && [ -w "$cpu" ]; then
-                    if grep -q "ondemand" "$(dirname "$cpu")/scaling_available_governors" 2>/dev/null; then
-                        echo "ondemand" > "$cpu" 2>/dev/null || true
-                    elif grep -q "schedutil" "$(dirname "$cpu")/scaling_available_governors" 2>/dev/null; then
-                        echo "schedutil" > "$cpu" 2>/dev/null || true
-                    fi
-                fi
-            done
-            ;;
-        *)
-            log_message "Unknown power profile: $profile"
-            return 1
-            ;;
-    esac
-
-    # Try to use powerprofilesctl if available
-    if command -v powerprofilesctl >/dev/null 2>&1; then
-        powerprofilesctl set "$profile" 2>/dev/null || true
-    fi
-
-    return 0
-}
-
-# Function to monitor power status
-monitor_power() {
-    log_message "Starting power monitoring"
-
-    local battery_info=$(get_battery_info)
-    local ac_info=$(get_ac_info)
-    local governor_info=$(get_cpu_governor)
-
-    local power_data="{
-        \\"timestamp\\": \\"$(date -Iseconds)\\",
-        \\"battery\\": $battery_info,
-        \\"ac\\": $ac_info,
-        \\"cpu\\": $governor_info
-    }"
-
-    # Save power data
-    echo "$power_data" > "$POWER_DATA"
-
-    log_message "Power monitoring completed"
-}
-
-# Main function
-case "${1:-monitor}" in
-    "monitor")
-        monitor_power
-        ;;
-    "set-profile")
-        if [ -z "$2" ]; then
-            echo "Usage: $0 set-profile {performance|powersave|balanced}"
-            exit 1
-        fi
-        set_power_profile "$2"
-        ;;
-    "continuous")
-        while true; do
-            monitor_power
-            sleep "${2:-10}"
-        done
-        ;;
-    "test")
-        echo "Testing power monitoring..."
-        monitor_power
-        if [ -f "$POWER_DATA" ]; then
-            echo "Power data saved to: $POWER_DATA"
-            cat "$POWER_DATA"
-        else
-            echo "Failed to create power data file"
-            exit 1
-        fi
-        ;;
-    *)
-        echo "Usage: $0 {monitor|set-profile <profile>|continuous [interval]|test}"
-        exit 1
-        ;;
-esac
-'''
-
-        try:
-            script_file = self.script_dir / 'power_manager.sh'
-            with open(script_file, 'w') as f:
-                f.write(script_content)
-
-            # Make script executable
-            script_file.chmod(0o755)
-
-            logger.info(f"Power management script created: {script_file}")
-            return True
-
-        except Exception as e:
-            logger.error(f"Failed to create power management script: {e}")
-            return False

@@ -299,6 +299,10 @@ class SystemDetectionPage(QWidget):
                 elif i == 5:
                     self.system_info['sensors'] = result
 
+            except Exception as e:
+                self.logger.error(f"Error detecting hardware: {e}")
+                continue
+
 class ConfigurationPage(QWidget):
     """Configuration options page"""
 
@@ -1127,68 +1131,3 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
-                logger.warning(f"Detection step {i} failed: {e}")
-
-            # Small delay for visual feedback
-            QThread.msleep(200)
-
-        self.progress_bar.setValue(100)
-        self.status_label.setText("Hardware detection completed!")
-
-        # Complete detection
-        self.detection_thread.quit()
-
-    def detection_completed_handler(self):
-        """Handle completion of hardware detection"""
-        self.show_detection_results()
-        self.detection_completed.emit(self.system_info)
-
-    def show_detection_results(self):
-        """Display detection results"""
-        # Clear previous results
-        for i in reversed(range(self.results_layout.count())):
-            self.results_layout.itemAt(i).widget().setParent(None)
-
-        # Create results summary
-        summary_group = QGroupBox("Detection Summary")
-        summary_layout = QGridLayout()
-
-        # CPU
-        cpu = self.system_info.get('cpu', {})
-        summary_layout.addWidget(QLabel("🖥️ CPU:"), 0, 0)
-        summary_layout.addWidget(QLabel(f"{cpu.get('model', 'Unknown')} ({cpu.get('cores', 'Unknown')} cores)"), 0, 1)
-
-        # Memory
-        memory = self.system_info.get('memory', {})
-        summary_layout.addWidget(QLabel("💾 Memory:"), 1, 0)
-        summary_layout.addWidget(QLabel(f"{memory.get('total_gb', 'Unknown')} GB {memory.get('type', '')}"), 1, 1)
-
-        # GPU
-        gpu = self.system_info.get('gpu', {})
-        summary_layout.addWidget(QLabel("🎮 GPU:"), 2, 0)
-        gpu_text = f"{gpu.get('total_cards', 0)} card(s)"
-        if gpu.get('nvidia', {}).get('present'):
-            gpu_text += " (NVIDIA)"
-        elif gpu.get('amd', {}).get('present'):
-            gpu_text += " (AMD)"
-        elif gpu.get('intel', {}).get('present'):
-            gpu_text += " (Intel)"
-        summary_layout.addWidget(QLabel(gpu_text), 2, 1)
-
-        # Sensors
-        sensors = self.system_info.get('sensors', {})
-        summary_layout.addWidget(QLabel("🌡️ Sensors:"), 3, 0)
-        sensor_text = "Available" if sensors.get('lm_sensors_available') else "Limited"
-        summary_layout.addWidget(QLabel(sensor_text), 3, 1)
-
-        # Power
-        power = self.system_info.get('power', {})
-        summary_layout.addWidget(QLabel("🔋 Power:"), 4, 0)
-        power_text = "Laptop" if power.get('has_battery') else "Desktop"
-        summary_layout.addWidget(QLabel(power_text), 4, 1)
-
-        summary_group.setLayout(summary_layout)
-        self.results_layout.addWidget(summary_group)
-
-        # Show results area
-        self.results_area.show()
